@@ -31,8 +31,8 @@ public class MainActivity extends Activity {
   actions.setPadding(dp(16),dp(12),dp(16),dp(20));
   AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Resim işlemleri").setView(actions).create();
   int gap=Math.round(android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_MM,2,getResources().getDisplayMetrics()));
-  pageActionButton(actions,"Sola Çevir",0xffbae6fd,0,()->{dialog.dismiss();rotatePage(page,-90);});
-  pageActionButton(actions,"Sağa Çevir",0xffbae6fd,gap,()->{dialog.dismiss();rotatePage(page,90);});
+  pageActionButton(actions,"Sola",0xffbae6fd,0,()->{dialog.dismiss();rotatePage(page,-90);});
+  pageActionButton(actions,"Sağa",0xffbae6fd,gap,()->{dialog.dismiss();rotatePage(page,90);});
   pageActionButton(actions,"Sil",0xffef4444,gap,()->{dialog.dismiss();confirmPageDelete(page);});
   dialog.show();
  }
@@ -43,9 +43,9 @@ public class MainActivity extends Activity {
   b.setPadding(dp(3),0,dp(3),0);b.setGravity(Gravity.CENTER);
   b.setTypeface(null,Typeface.BOLD);b.setTextColor(color==0xffef4444?Color.WHITE:Color.BLACK);
   b.setAutoSizeTextTypeUniformWithConfiguration(10,14,1,android.util.TypedValue.COMPLEX_UNIT_SP);
-  android.graphics.drawable.GradientDrawable rounded=bg(color);rounded.setCornerRadius(dp(22));
+  android.graphics.drawable.GradientDrawable rounded=bg(color);rounded.setCornerRadius(dp(16));
   b.setBackgroundTintList(null);b.setBackground(rounded);b.setStateListAnimator(null);
-  LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,dp(44),1);
+  LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,dp(32),1);
   p.leftMargin=gap;row.addView(b,p);
   b.setOnClickListener(v->{if(!busy)action.run();});
  }
